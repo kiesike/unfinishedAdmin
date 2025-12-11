@@ -1,0 +1,187 @@
+<div class="dashboard-container">
+  <app-sidebar></app-sidebar>   <!-- Sidebar will appear here -->
+
+  <div class="dashboard-content">
+
+    <div class="page-view active" id="dashboardPage">
+    <h1>Clearance Dashboard</h1>
+
+    <!-- Stats Cards -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon pending">📋</div>
+        <div class="stat-info">
+          <h3>Pending Requests</h3>
+          <p class="stat-number" id="pendingCount">48</p>
+          <span class="stat-change">Awaiting approval</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon approved">✅</div>
+        <div class="stat-info">
+          <h3>Completed</h3>
+          <p class="stat-number" id="completedCount">40%</p>
+          <span class="stat-change positive">+15% from yesterday</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon warning">⚠️</div>
+        <div class="stat-info">
+          <h3>Rejected</h3>
+          <p class="stat-number" id="rejectedCount">7</p>
+          <span class="stat-change negative">Requires attention</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon success">🎓</div>
+        <div class="stat-info">
+          <h3>Total Students</h3>
+          <p class="stat-number" id="totalStudents">1,245</p>
+          <span class="stat-change positive">+22 this week</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts and Audit -->
+    <div class="grid-layout">
+      <!-- Clearance Metrics Bar Graph -->
+      <div class="section">
+        <div class="section-header">
+          <h2>Clearance Metrics</h2>
+          <button class="btn-primary" onclick="exportPDF('dashboard')">📥 Export PDF</button>
+        </div>
+        <div class="bar-chart" id="barChart"></div>
+      </div>
+
+      <!-- Audit Logs -->
+      <div class="section">
+        <div class="section-header">
+          <h2>Recent Audit Logs</h2>
+        </div>
+        <div style="overflow-x: auto;">
+          <table class="data-table" style="min-width: 800px;">
+            <thead>
+              <tr>
+                <th>Officer</th>
+                <th>Student Name</th>
+                <th>Status</th>
+                <th>Time</th>
+              </tr>
+            </thead>
+            <tbody id="auditLogs">
+              <tr>
+                <td>Officer Treasurer</td>
+                <td>Egonio, Carol Jean</td>
+                <td><span class="badge" style="background-color: #90EE90; color: #000;">✓ DONE</span></td>
+                <td>2 minutes ago</td>
+              </tr>
+              <tr>
+                <td>Officer Adviser</td>
+                <td>Batula, Felizardo</td>
+                <td><span class="badge" style="background-color: #FFA500; color: #FFF;">⏳ PENDING</span></td>
+                <td>15 minutes ago</td>
+              </tr>
+              <tr>
+                <td>Librarian</td>
+                <td>Doe, John</td>
+                <td><span class="badge" style="background-color: #FF6B6B; color: #FFF;">✕ REJECTED</span></td>
+                <td>1 hour ago</td>
+              </tr>
+              <tr>
+                <td>Year Level Treasurer</td>
+                <td>De la Cruz, Juan</td>
+                <td><span class="badge" style="background-color: #90EE90; color: #000;">✓ DONE</span></td>
+                <td>2 hours ago</td>
+              </tr>
+              <tr>
+                <td>VPSD</td>
+                <td>Daga, Shan Riczen</td>
+                <td><span class="badge" style="background-color: #90EE90; color: #000;">✓ DONE</span></td>
+                <td>3 hours ago</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Additional Stats -->
+    <div class="stats-grid" style="margin-top: 24px;">
+      <div class="stat-card">
+        <div class="stat-icon" style="background-color: #d1ecf1;">⏱️</div>
+        <div class="stat-info">
+          <h3>Avg. Time-to-Clear</h3>
+          <p class="stat-number" id="avgTime">3.5 days</p>
+          <span class="stat-change">Business days</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background-color: #fff3cd;">🏢</div>
+        <div class="stat-info">
+          <h3>Total Organizations</h3>
+          <p class="stat-number" id="totalOrgs">12</p>
+          <span class="stat-change">Active departments</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background-color: #d4edda;">💰</div>
+        <div class="stat-info">
+          <h3>Treasurer Clearances</h3>
+          <p class="stat-number" id="treasurerCount">89</p>
+          <span class="stat-change">Pending review</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Department Status -->
+    <div class="section" style="margin-top: 24px;">
+      <div class="section-header">
+        <h2>Department Status</h2>
+      </div>
+      <div class="department-list">
+        <div class="department-item">
+          <div class="dept-info">
+            <h4>Registrar's Office</h4>
+            <p>12 pending clearances</p>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 85%"></div>
+          </div>
+          <span class="dept-percentage">85% cleared</span>
+        </div>
+        <div class="department-item">
+          <div class="dept-info">
+            <h4>Library</h4>
+            <p>5 pending clearances</p>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 92%"></div>
+          </div>
+          <span class="dept-percentage">92% cleared</span>
+        </div>
+        <div class="department-item">
+          <div class="dept-info">
+            <h4>Finance Office</h4>
+            <p>18 pending clearances</p>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 73%"></div>
+          </div>
+          <span class="dept-percentage">73% cleared</span>
+        </div>
+        <div class="department-item">
+          <div class="dept-info">
+            <h4>Student Affairs</h4>
+            <p>8 pending clearances</p>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 88%"></div>
+          </div>
+          <span class="dept-percentage">88% cleared</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+  </div>

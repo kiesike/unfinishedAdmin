@@ -1,0 +1,146 @@
+<!-- Organization Page -->
+                <div class="page-view" id="organizationPage">
+                    <h1>Student Organization Management</h1>
+                    
+                    <div class="section">
+                        <div class="section-header">
+                            <h2>Student Organizations by Program</h2>
+                            <button class="btn-primary" onclick="openModal('addOrganizationModal')">➕ Add Organization</button>
+                        </div>
+                        
+                        <div style="margin-bottom: 20px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+                            <div class="search-bar">
+                                <input type="text" id="organizationSearch" placeholder="Search organization or adviser..." onkeyup="filterOrganizations()">
+                            </div>
+                            <select id="organizationProgramFilter" onchange="filterOrganizations()" style="padding: 8px 12px; border-radius: 6px; border: 1px solid #dee2e6;">
+                                <option value="">All Programs</option>
+                                <option value="BSIT">BSIT</option>
+                                <option value="BSCS">BSCS</option>
+                                <option value="BSCE">BSCE</option>
+                            </select>
+                            <select id="organizationSizeFilter" onchange="filterOrganizations()" style="padding: 8px 12px; border-radius: 6px; border: 1px solid #dee2e6;">
+                                <option value="">All Sizes</option>
+                                <option value="small">Small (&lt;30)</option>
+                                <option value="medium">Medium (30-45)</option>
+                                <option value="large">Large (&gt;45)</option>
+                            </select>
+                        </div>
+                        
+                        <div style="overflow-x: auto;">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Program</th>
+                                        <th>Organization Name</th>
+                                        <th>Student President</th>
+                                        <th>Student Treasurer</th>
+                                        <th>Vice President</th>
+                                        <th>Secretary</th>
+                                        <th>Faculty Adviser</th>
+                                        <th>Members Count</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="organizationTableBody">
+                                    <tr>
+                                        <td>BSIT</td>
+                                        <td>BSIT Digits Organization</td>
+                                        <td>Ramon Cruz</td>
+                                        <td>John Doe</td>
+                                        <td>Maria Santos</td>
+                                        <td>Carol Egonio</td>
+                                        <td><span class="badge badge-success">Prof. Allen Chen</span></td>
+                                        <td>45</td>
+                                        <td>
+                                            <button class="btn-view" onclick="viewOrganization('BSIT-001')">View</button>
+                                            <button class="btn-warning" onclick="editOrganization('BSIT-001')">Edit</button>
+                                            <button class="btn-danger" onclick="deleteOrganization('BSIT-001')">Delete</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>BSCS</td>
+                                        <td>BSCS Tech Society</td>
+                                        <td>Juan Dela Cruz</td>
+                                        <td>David Lopez</td>
+                                        <td>Anna Garcia</td>
+                                        <td>Isabel Martinez</td>
+                                        <td><span class="badge badge-success">Dr. Jessica Wong</span></td>
+                                        <td>38</td>
+                                        <td>
+                                            <button class="btn-view" onclick="viewOrganization('BSCS-001')">View</button>
+                                            <button class="btn-warning" onclick="editOrganization('BSCS-001')">Edit</button>
+                                            <button class="btn-danger" onclick="deleteOrganization('BSCS-001')">Delete</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>BSCE</td>
+                                        <td>BSCE Engineers Club</td>
+                                        <td>Miguel Rodriguez</td>
+                                        <td>Carlos Mendez</td>
+                                        <td>Sofia Reyes</td>
+                                        <td>Elena Diaz</td>
+                                        <td><span class="badge badge-success">Engr. Michael Torres</span></td>
+                                        <td>52</td>
+                                        <td>
+                                            <button class="btn-view" onclick="viewOrganization('BSCE-001')">View</button>
+                                            <button class="btn-warning" onclick="editOrganization('BSCE-001')">Edit</button>
+                                            <button class="btn-danger" onclick="deleteOrganization('BSCE-001')">Delete</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            
+            <!-- Add Organization Modal -->
+    <div class="modal" id="addOrganizationModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add Student Organization</h2>
+                <button class="close-modal" onclick="closeModal('addOrganizationModal')">&times;</button>
+            </div>
+            <form id="addOrganizationForm">
+                <div class="form-group">
+                    <label>Program *</label>
+                    <select required>
+                        <option value="">Select Program</option>
+                        <option value="BSIT">BSIT (Bachelor of Science in Information Technology)</option>
+                        <option value="BSCS">BSCS (Bachelor of Science in Computer Science)</option>
+                        <option value="BSCE">BSCE (Bachelor of Science in Computer Engineering)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Organization Name *</label>
+                    <input type="text" required placeholder="e.g., DIGITS Organization">
+                </div>
+                <div class="form-group">
+                    <label>Student President *</label>
+                    <input type="text" required placeholder="Enter student president name">
+                </div>
+                <div class="form-group">
+                    <label>Student Vice President *</label>
+                    <input type="text" required placeholder="Enter student vice president name">
+                </div>
+                <div class="form-group">
+                    <label>Student Treasurer *</label>
+                    <input type="text" required placeholder="Enter student treasurer name">
+                </div>
+                <div class="form-group">
+                    <label>Student Secretary *</label>
+                    <input type="text" required placeholder="Enter student secretary name">
+                </div>
+                <div class="form-group">
+                    <label>Faculty Adviser *</label>
+                    <input type="text" required placeholder="Enter faculty adviser name">
+                </div>
+                <div class="form-group">
+                    <label>Total Members</label>
+                    <input type="number" placeholder="Enter total number of members">
+                </div>
+                <hr style="margin: 20px 0; border: none; border-top: 1px solid #ddd;">
+                <p style="color: #666; font-size: 13px; margin-bottom: 15px;"><strong>Note:</strong> Student President and Treasurer will automatically become clearance approvers for their organization.</p>
+                <button type="submit" class="btn-primary">Save Organization</button>
+            </form>
+        </div>
+    </div>

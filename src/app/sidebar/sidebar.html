@@ -1,0 +1,99 @@
+<aside class="sidebar">
+  <div class="logo">
+    <h2>Clearance System</h2>
+    <p>Admin Portal</p>
+  </div>
+
+  <div class="search-bar-sidebar">
+    <input type="text" id="menuSearch" placeholder="Search menu...">
+  </div>
+
+  <nav class="nav">
+    <!-- Dashboard -->
+    <div class="nav-item" routerLink="/dashboard" routerLinkActive="active">
+      <span class="icon">📊</span>
+      <span>Dashboard</span>
+    </div>
+
+    <!-- Faculty -->
+    <!-- Faculty -->
+<div class="nav-item" (click)="toggleSubmenu('faculty')">
+  <span class="icon">👨‍🏫</span>
+  <span>Faculty</span>
+  <span class="chevron" [class.expanded]="facultyOpen">▼</span>
+</div>
+<div class="submenu" [class.show]="facultyOpen">
+  <div class="submenu-item" [routerLink]="'/faculty'" routerLinkActive="active">📋 Faculty List</div>
+  <div class="submenu-item" [routerLink]="'/faculty/add'" routerLinkActive="active">➕ Add Faculty</div>
+</div>
+
+
+    <!-- Student -->
+    <div class="nav-item" (click)="toggleSubmenu('student')">
+      <span class="icon">🎓</span>
+      <span>Student</span>
+      <span class="chevron" [class.expanded]="studentOpen">▼</span>
+    </div>
+    <div class="submenu" [class.show]="studentOpen">
+      <div class="submenu-item" routerLink="/student/clearance" routerLinkActive="active">
+        <span class="icon">📋</span>
+        <span>Student Clearance</span>
+      </div>
+      <div class="submenu-item" routerLink="/student/personal" routerLinkActive="active">
+        <span class="icon">👥</span>
+        <span>Student Personal Data</span>
+      </div>
+    </div>
+
+    <!-- Approver -->
+    <div class="nav-item" (click)="toggleSubmenu('approver')">
+      <span class="icon">✅</span>
+      <span>Clearance Approver</span>
+      <span class="chevron" [class.expanded]="approverOpen">▼</span>
+    </div>
+    <div class="submenu" [class.show]="approverOpen">
+      <div class="submenu-item" routerLink="/clearance-approver" routerLinkActive="active">
+        <span class="icon">📋</span>
+        <span>Clearance List</span>
+      </div>
+      <div class="submenu-item" routerLink="/clearance-approver/add" routerLinkActive="active">
+        <span class="icon">➕</span>
+        <span>Add Approver</span>
+      </div>
+    </div>
+
+    <!-- Organization -->
+    <div class="nav-item" (click)="toggleSubmenu('organization')">
+      <span class="icon">🏢</span>
+      <span>Organization</span>
+      <span class="chevron" [class.expanded]="organizationOpen">▼</span>
+    </div>
+    <div class="submenu" [class.show]="organizationOpen">
+      <div class="submenu-item" routerLink="/organization" routerLinkActive="active">
+        <span class="icon">📋</span>
+        <span>Organization List</span>
+      </div>
+      <div class="submenu-item" routerLink="/organization/add" routerLinkActive="active">
+        <span class="icon">➕</span>
+        <span>Add Organization</span>
+      </div>
+    </div>
+
+    <!-- Settings -->
+    <div class="nav-item" (click)="toggleSubmenu('settings')">
+      <span class="icon">⚙️</span>
+      <span>Settings</span>
+      <span class="chevron" [class.expanded]="settingsOpen">▼</span>
+    </div>
+    <div class="submenu" [class.show]="settingsOpen">
+      <div class="submenu-item" routerLink="/settings/profile" routerLinkActive="active">
+        <span class="icon">👤</span>
+        <span>Profile</span>
+      </div>
+      <div class="submenu-item" (click)="logout()">
+        <span class="icon">🚪</span>
+        <span>Log Out</span>
+      </div>
+    </div>
+  </nav>
+</aside>

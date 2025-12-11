@@ -1,0 +1,68 @@
+<!-- Faculty List Page -->
+<div class="page-view" id="facultyPage">
+    <h1>Faculty Management</h1>
+    
+    <div class="section">
+        <div class="section-header">
+            <h2>Faculty List</h2>
+            <a class="btn-primary" routerLink="/faculty/add">➕ Add Faculty</a>
+        </div>
+        
+        <div style="margin-bottom: 20px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+            <div class="search-bar">
+                <input type="text" id="facultySearch" placeholder="Search by name or email..." onkeyup="filterFaculty()">
+            </div>
+            <select id="facultyDepartmentFilter" onchange="filterFaculty()" style="padding: 8px 12px; border-radius: 6px; border: 1px solid #dee2e6;">
+                <option value="">All Departments</option>
+                <option value="Information Technology">Information Technology</option>
+                <option value="Computer Science">Computer Science</option>
+                <option value="Engineering">Engineering</option>
+                <option value="Business">Business Administration</option>
+            </select>
+            <select id="facultyApproverFilter" onchange="filterFaculty()" style="padding: 8px 12px; border-radius: 6px; border: 1px solid #dee2e6;">
+                <option value="">All Status</option>
+                <option value="Yes">Approver</option>
+                <option value="No">Non-Approver</option>
+            </select>
+        </div>
+        
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Department</th>
+                    <th>Email</th>
+                    <th>Approver</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="facultyTableBody">
+                <tr>
+                    <td>FAC-001</td>
+                    <td>Dr. Juan Dela Cruz</td>
+                    <td>Information Technology</td>
+                    <td>juan.delacruz@lnu.edu.ph</td>
+                    <td><span class="badge approved">Yes</span></td>
+                    <td>
+                        <button class="btn-view" onclick="viewFaculty('FAC-001')">View</button>
+                        <button class="btn-warning" onclick="editFaculty('FAC-001')">Edit</button>
+                        <button class="btn-danger" onclick="deleteFaculty('FAC-001')">Delete</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>FAC-002</td>
+                    <td>Prof. Maria Santos</td>
+                    <td>Computer Science</td>
+                    <td>maria.santos@lnu.edu.ph</td>
+                    <td><span class="badge pending">No</span></td>
+                    <td>
+                        <button class="btn-view" onclick="viewFaculty('FAC-002')">View</button>
+                        <button class="btn-warning" onclick="editFaculty('FAC-002')">Edit</button>
+                        <button class="btn-danger" onclick="deleteFaculty('FAC-002')">Delete</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

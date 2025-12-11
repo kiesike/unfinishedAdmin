@@ -1,0 +1,47 @@
+<!-- Settings Page -->
+                <div class="page-view" id="settingsPage">
+                    <h1>Settings</h1>
+                    
+                    <div class="section">
+                        <div class="section-header">
+                            <h2>Profile Settings</h2>
+                        </div>
+                        <form id="profileForm">
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" value="Admin User" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" value="admin@lnu.edu.ph" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Phone</label>
+                                <input type="tel" value="+63 912 345 6789">
+                            </div>
+                            <button type="submit" class="btn-primary">Update Profile</button>
+                        </form>
+                    </div>
+                    
+                    <div class="section" style="margin-top: 24px;">
+                        <div class="section-header">
+                            <h2>Clearance Configuration</h2>
+                        </div>
+                        <form id="clearanceConfigForm">
+                            <div class="form-group">
+                                <label>Default Clearance Requirements</label>
+                                <textarea placeholder="List default clearance requirements...">Library Clearance
+Registrar Clearance
+Treasurer Clearance
+Dean's Clearance
+Student Affairs Clearance</textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Auto-Approval Threshold (days)</label>
+                                <input type="number" value="7" min="1">
+                            </div>
+                            <button type="submit" class="btn-primary">Update Configuration</button>
+                        </form>
+                    </div>
+                </div>
+     
